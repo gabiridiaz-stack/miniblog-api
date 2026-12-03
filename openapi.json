@@ -11,8 +11,8 @@
       "description": "Local"
     },
     {
-      "url": "https://TU-APP.up.railway.app",
-      "description": "Producción (Railway) - reemplazar por tu URL pública"
+      "url": "https://miniblog-api.up.railway.app",
+      "description": "Producción (Railway) - https://miniblog-api-production-4e3f9dc2.up.railway.app"
     }
   ],
   "tags": [

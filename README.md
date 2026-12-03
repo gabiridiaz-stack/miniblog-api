@@ -130,9 +130,9 @@ npm run docs:generate
 7. En el servicio de la API: **Settings → Networking → Generate Domain** para obtener la **URL pública**.
 
 - **URL interna** (entre servicios de Railway): `postgres.railway.internal:5432`
-- **URL pública de la API**: `https://TU-APP.up.railway.app` → docs en `/api-docs`
+- **URL pública de la API**: "https://miniblog-api-production-4e3f9dc2.up.railway.app" → docs en `/api-docs`
 
-> URL pública desplegada: _(completar con tu link)_
+> URL pública desplegada: _https://miniblog-api-production-4e3f9dc2.up.railway.app_
 
 ## Documentación adicional
 

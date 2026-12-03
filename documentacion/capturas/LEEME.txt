@@ -1,0 +1,5 @@
+Guardá acá las capturas del proyecto, por ejemplo:
+- swagger-ui.png        (http://localhost:3000/api-docs)
+- tests-pasando.png     (resultado de npm test)
+- postman-authors.png   (pruebas de endpoints)
+- railway-deploy.png    (deploy exitoso y variables, sin mostrar credenciales)

@@ -1,0 +1,141 @@
+# MiniBlog API
+
+API REST para gestionar **authors**, **posts** y **comments** (extra credit) de MiniBlog, el servicio de contenidos de DevSpark.
+Construida con **Node.js + Express**, **PostgreSQL** (consultas SQL directas con `pg`), tests con **Jest + Supertest** y documentación **OpenAPI** (Swagger UI).
+
+## Requisitos
+
+- Node.js 18 o superior
+- PostgreSQL 14 o superior (local) y una base creada, por ejemplo `miniblog`
+
+## Ejecutar en local
+
+```bash
+# 1. Instalar dependencias
+npm install
+
+# 2. Crear la base (una vez)
+createdb miniblog          # o crearla desde pgAdmin
+
+# 3. Configurar variables de entorno
+cp .env.example .env       # y editar DATABASE_URL con tu usuario/contraseña
+
+# 4. Crear tablas y cargar datos de ejemplo (ATENCIÓN: borra y recrea las tablas)
+npm run db:init
+# Alternativa con psql:
+# psql "$DATABASE_URL" -f scripts/setup.sql -f scripts/seed.sql
+
+# 5. Levantar el servidor
+npm start                  # o npm run dev para recarga automática
+```
+
+La API queda en `http://localhost:3000`.
+
+### Variables de entorno
+
+| Variable | Descripción | Ejemplo |
+|---|---|---|
+| `PORT` | Puerto del servidor (Railway lo define solo) | `3000` |
+| `DATABASE_URL` | Cadena de conexión a PostgreSQL | `postgresql://postgres:password@localhost:5432/miniblog` |
+| `PGSSL` | `true` si la base exige SSL | `false` |
+
+> El archivo `.env` **no se sube** a GitHub (está en `.gitignore`). Solo se versiona `.env.example`.
+
+## Estructura
+
+```
+documentacion/
+  capturas/              # capturas de pantalla (Swagger, tests, deploy)
+  LOG.md                 # bitácora de desarrollo
+  uso-ia.md              # registro del uso de IA
+scripts/
+  setup.sql, seed.sql    # esquema y datos de ejemplo
+  init-db.js             # ejecuta setup + seed (npm run db:init)
+  generate-openapi.js    # genera openapi.json desde src/docs/openapi.yaml
+src/
+  config/                # variables de entorno
+  controllers/           # lógica de cada endpoint
+  db/                    # conexión centralizada a PostgreSQL (pool)
+  docs/                  # fuente de la documentación OpenAPI (openapi.yaml)
+  middlewares/           # validaciones y manejo global de errores
+  routes/                # definición de rutas
+  services/              # consultas SQL parametrizadas
+  tests/                 # tests con Jest + Supertest
+  utils/                 # HttpError y asyncHandler
+  app.js                 # app Express (sin listen, para poder testearla)
+server.js                # punto de entrada (app.listen)
+openapi.json             # especificación OpenAPI generada
+.env.example, .gitignore, package.json, README.md
+```
+
+## Endpoints
+
+| Método | Ruta | Descripción |
+|---|---|---|
+| GET | `/authors` | Listar authors |
+| GET | `/authors/:id` | Detalle de author |
+| POST | `/authors` | Crear author (`name`, `email` únicos/obligatorios, `bio`) |
+| PUT | `/authors/:id` | Actualizar author |
+| DELETE | `/authors/:id` | Eliminar author (cascada a sus posts y comments) |
+| GET | `/posts` | Listar posts |
+| GET | `/posts/:id` | Detalle de post |
+| GET | `/posts/author/:authorId` | Posts de un author con el detalle del author |
+| POST | `/posts` | Crear post (`title`, `content`, `author_id`, `published`) |
+| PUT | `/posts/:id` | Actualizar post |
+| DELETE | `/posts/:id` | Eliminar post (cascada a sus comments) |
+| GET | `/posts/:id/comments` | Listar comentarios de un post (extra) |
+| POST | `/posts/:id/comments` | Crear comentario (`content`, `author_id`) (extra) |
+
+Códigos usados: `200`, `201`, `204`, `400` (validación, email duplicado, FK inexistente), `404` y `500`.
+
+Ejemplo:
+
+```bash
+curl -X POST http://localhost:3000/authors \
+  -H "Content-Type: application/json" \
+  -d '{"name":"Gabriel","email":"gabriel@example.com","bio":"Estudiante"}'
+```
+
+## Tests
+
+```bash
+npm test
+```
+
+Los tests usan Supertest y mockean los services, por lo que no necesitan base de datos. Cubren: crear author, obtener author, crear post, eliminar recursos inexistentes (404), validaciones (400), email duplicado, FK inexistente y error 500.
+
+## Documentación OpenAPI
+
+Con el servidor corriendo, abrí **http://localhost:3000/api-docs** (Swagger UI). La especificación está en `openapi.json` (raíz), generada desde `src/docs/openapi.yaml`. Si editás el YAML, regenerala con:
+
+```bash
+npm run docs:generate
+```
+
+## Deploy en Railway
+
+1. Subí el repo a GitHub (sin `.env`).
+2. En [railway.app](https://railway.app): **New Project → Deploy from GitHub repo** y elegí este repositorio.
+3. En el mismo proyecto: **New → Database → Add PostgreSQL**.
+4. En el servicio de la API, pestaña **Variables**, agregá:
+   - `DATABASE_URL` = `${{Postgres.DATABASE_URL}}` (referencia a la **URL interna** de la base, accesible solo dentro de Railway)
+   - `PGSSL` = `false`
+   - `PORT` lo asigna Railway automáticamente.
+5. Comando de inicio: `npm start` (Railway lo detecta desde `package.json`).
+6. Crear tablas y seed en la base de Railway, desde tu máquina, usando la **URL pública** de la base (`DATABASE_PUBLIC_URL` en las variables del servicio Postgres):
+   ```bash
+   DATABASE_URL="<DATABASE_PUBLIC_URL>" PGSSL=true npm run db:init
+   ```
+   (En Windows PowerShell: `$env:DATABASE_URL="..."; $env:PGSSL="true"; npm run db:init`)
+7. En el servicio de la API: **Settings → Networking → Generate Domain** para obtener la **URL pública**.
+
+- **URL interna** (entre servicios de Railway): `postgres.railway.internal:5432`
+- **URL pública de la API**: `https://TU-APP.up.railway.app` → docs en `/api-docs`
+
+> URL pública desplegada: _(completar con tu link)_
+
+## Documentación adicional
+
+- [`documentacion/LOG.md`](documentacion/LOG.md): bitácora de desarrollo.
+- [`documentacion/uso-ia.md`](documentacion/uso-ia.md): registro del uso de IA (prompts y cómo influyeron).
+- [`documentacion/capturas/`](documentacion/capturas): capturas de pantalla.

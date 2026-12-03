@@ -1,0 +1,25 @@
+{
+  "name": "miniblog-api",
+  "version": "1.0.0",
+  "description": "API REST de MiniBlog (authors, posts y comments) con Node.js, Express y PostgreSQL",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --watch server.js",
+    "test": "jest",
+    "db:init": "node scripts/init-db.js",
+    "docs:generate": "node scripts/generate-openapi.js"
+  },
+  "license": "ISC",
+  "dependencies": {
+    "dotenv": "^16.4.7",
+    "express": "^4.21.2",
+    "pg": "^8.13.1",
+    "swagger-ui-express": "^5.0.1",
+    "yamljs": "^0.3.0"
+  },
+  "devDependencies": {
+    "jest": "^29.7.0",
+    "supertest": "^7.0.0"
+  }
+}

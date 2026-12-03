@@ -6,8 +6,8 @@ info:
 servers:
   - url: http://localhost:3000
     description: Local
-  - url: https://miniblog-api.up.railway.app
-    description: Producción (Railway) - https://miniblog-api-production-4e3f9dc2.up.railway.app
+  - url: https://miniblog-api-production-4e3f9dc2.up.railway.app
+    description: Producción (Railway)
 tags:
   - name: Authors
   - name: Posts

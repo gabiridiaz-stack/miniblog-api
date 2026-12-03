@@ -6,13 +6,13 @@ Registro del avance del proyecto (1, 2 y 3 de diciembre de 2026).
 |---|---|---|---|
 | 1 | Setup inicial: estructura de carpetas, dependencias, `.env.example`, `.gitignore` | ☑ | Instalé Node.js y las dependencias con `npm install` (0 vulnerabilidades). |
 | 2 | Scripts SQL (`scripts/setup.sql` y `scripts/seed.sql`) | ☑ | Creé la base `miniblog` desde pgAdmin y cargué tablas y datos con `npm run db:init`. |
-| 3 | Endpoints con datos en memoria (opcional) | ☐ | No lo hice: pasé directo a la conexión con PostgreSQL. |
+| 3 | Endpoints con datos en memoria (opcional) | No aplica | No lo hice: pasé directo a la conexión con PostgreSQL. |
 | 4 | Conexión a PostgreSQL con `pg` y consultas parametrizadas | ☑ | Verifiqué que `GET /authors` devuelve los datos de la base. |
 | 5 | CRUD de authors con validaciones | ☑ | Probado en Swagger: 201 al crear, 400 con email repetido, 404 si no existe. |
 | 6 | CRUD de posts con validaciones y `GET /posts/author/:authorId` | ☑ | Probado: 400 con `author_id` inexistente, 204/404 al borrar dos veces. |
 | 7 | Middleware global de errores (400/404/500) | ☑ | Maneja los errores de Postgres `23505` (email duplicado) y `23503` (clave foránea). |
-| 8 | Tests con Jest + Supertest (`npm test`) | ☑ | 16 tests pasando. Mockean los services, no necesitan base de datos. |
-| 9 | Documentación OpenAPI + Swagger UI (`/api-docs`) | ☑ | La fuente es `src/docs/openapi.yaml` y `npm run docs:generate` genera `openapi.json`. |
+| 8 | Tests con Jest + Supertest (`npm test`) | ☑ | 50 tests pasando en 2 suites. Los tests de endpoints simulan los services y los de services simulan `pool.query`; no necesitan base de datos real. |
+| 9 | Documentación OpenAPI + Swagger UI (`/api-docs`) | ☑ | La fuente es `src/docs/openapi.yaml` y `npm run docs:generate` genera `openapi.json`. Se corrigió la URL de producción y se regeneró el JSON. |
 | 10 | Extra credit: comments (tabla, endpoints, cascada) | ☑ | Tabla `comments` con claves foráneas y `ON DELETE CASCADE`; endpoints en `/posts/:id/comments`. |
 | 11 | Deploy en Railway | ☑ | API y PostgreSQL en Railway; tablas cargadas con `db:init` usando la URL pública de la base. |
 
@@ -26,6 +26,16 @@ Registro del avance del proyecto (1, 2 y 3 de diciembre de 2026).
 - **Error de PowerShell con `${{...}}`:** copié la plantilla de la variable en lugar de su valor. Copié la Connection URL ya resuelta y la pegué entre comillas simples.
 - **Ids salteados en `authors`:** los `INSERT` fallidos (email repetido) consumen un número de la secuencia de Postgres. No es un error.
 
+## Ampliación de pruebas — 3 de diciembre de 2026
+
+- Se ampliaron los tests de endpoints de 16 a 31 y se incorporaron 19 tests de services con ayuda de ChatGPT.
+- Ejecuté `npm test -- --coverage`: 50 tests aprobados, 2 suites aprobadas.
+- La cobertura de statements pasó de 70,53 % a 95,16 %; la de branches de 49,50 % a 81,18 %; la de functions de 50 % a 97,50 %; y la de líneas de 72,52 % a 97,80 %.
+- Los controladores alcanzaron 100 % en las cuatro métricas; los services alcanzaron 100 % de líneas, statements y funciones.
+- Las pruebas usan mocks; queda por verificar el funcionamiento integral contra la base real y los endpoints de producción.
+
 ## Capturas
 
 Las capturas (Swagger UI, tests pasando, pruebas de endpoints y deploy en Railway) están en [`capturas/`](./capturas).
+
+- [Resultado actualizado de tests y cobertura](./capturas/cobertura-de-tests.png).

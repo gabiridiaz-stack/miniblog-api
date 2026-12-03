@@ -74,7 +74,7 @@ openapi.json             # especificación OpenAPI generada
 |---|---|---|
 | GET | `/authors` | Listar authors |
 | GET | `/authors/:id` | Detalle de author |
-| POST | `/authors` | Crear author (`name`, `email` únicos/obligatorios, `bio`) |
+| POST | `/authors` | Crear author (`name` y `email` obligatorios, `email` único, `bio`) |
 | PUT | `/authors/:id` | Actualizar author |
 | DELETE | `/authors/:id` | Eliminar author (cascada a sus posts y comments) |
 | GET | `/posts` | Listar posts |
@@ -100,9 +100,26 @@ curl -X POST http://localhost:3000/authors \
 
 ```bash
 npm test
+npm test -- --coverage
 ```
 
-Los tests usan Supertest y mockean los services, por lo que no necesitan base de datos. Cubren: crear author, obtener author, crear post, eliminar recursos inexistentes (404), validaciones (400), email duplicado, FK inexistente y error 500.
+- `src/tests/api.test.js`: 31 pruebas de endpoints con Supertest y services simulados.
+- `src/tests/services.test.js`: 19 pruebas de services con `pool.query` simulado.
+
+Las pruebas cubren operaciones de authors, posts y comments, validaciones, errores HTTP y parámetros de consultas SQL. No requieren una base de datos real y no sustituyen las pruebas de integración con PostgreSQL.
+
+### Resultados (3 de diciembre de 2026)
+
+**50 de 50 tests aprobados; 2 suites aprobadas.**
+
+| Métrica | Antes | Después |
+|---|---:|---:|
+| Statements | 70,53 % | 95,16 % |
+| Branches | 49,50 % | 81,18 % |
+| Functions | 50,00 % | 97,50 % |
+| Lines | 72,52 % | 97,80 % |
+
+[Evidencia de tests y cobertura](documentacion/capturas/cobertura-de-tests.png).
 
 ## Documentación OpenAPI
 
@@ -122,7 +139,7 @@ npm run docs:generate
    - `PGSSL` = `false`
    - `PORT` lo asigna Railway automáticamente.
 5. Comando de inicio: `npm start` (Railway lo detecta desde `package.json`).
-6. Crear tablas y seed en la base de Railway, desde tu máquina, usando la **URL pública** de la base (`DATABASE_PUBLIC_URL` en las variables del servicio Postgres):
+6. Crear tablas y seed en la base de Railway (solo para inicialización: este comando borra y recrea las tablas), desde tu máquina, usando la **URL pública** de la base (`DATABASE_PUBLIC_URL` en las variables del servicio Postgres):
    ```bash
    DATABASE_URL="<DATABASE_PUBLIC_URL>" PGSSL=true npm run db:init
    ```

@@ -32,7 +32,14 @@ Registro del avance del proyecto (1, 2 y 3 de diciembre de 2026).
 - Ejecuté `npm test -- --coverage`: 50 tests aprobados, 2 suites aprobadas.
 - La cobertura de statements pasó de 70,53 % a 95,16 %; la de branches de 49,50 % a 81,18 %; la de functions de 50 % a 97,50 %; y la de líneas de 72,52 % a 97,80 %.
 - Los controladores alcanzaron 100 % en las cuatro métricas; los services alcanzaron 100 % de líneas, statements y funciones.
-- Las pruebas usan mocks; queda por verificar el funcionamiento integral contra la base real y los endpoints de producción.
+- Las pruebas usan mocks; se complementaron con las pruebas manuales en producción descritas a continuación.
+
+## Verificación manual en Railway — 3 de diciembre de 2026
+
+- Se probaron las 13 operaciones documentadas desde Swagger UI: creación, lectura, actualización y eliminación de authors y posts, listado de posts por author y creación y listado de comments.
+- Se observaron respuestas 200, 201 y 204 según la operación, y 404 al intentar eliminar un author inexistente.
+- Se utilizaron registros temporales para las pruebas. Los resultados complementan los tests con mocks, sin sustituir una suite automatizada de integración.
+- No se verificaron aquí todos los casos de error ni la eliminación en cascada de forma independiente.
 
 ## Capturas
 

@@ -21,6 +21,8 @@ Herramientas utilizadas: **Claude** (según el registro original) y **ChatGPT (O
 | 13 | Consulté cómo subir los cambios y qué significaba la advertencia LF/CRLF. | ChatGPT explicó los comandos de Git y el significado de los saltos de línea. | Ejecuté comandos de Git y compartí el estado del repositorio. |
 | 14 | Compartí README, LOG y registro de IA para actualizarlos. | ChatGPT preparó los cambios de documentación y reformateó esta tabla. | Compartí los archivos originales y los resultados de las pruebas para fundamentar los cambios. |
 
+| 15 | Compartí capturas de las pruebas manuales en Swagger sobre Railway y consulté cómo continuar. | ChatGPT ayudó a interpretar los códigos HTTP y propuso comprobaciones finales y ajustes de documentación. | Ejecuté las solicitudes desde Swagger y compartí las respuestas obtenidas. |
+
 ## Reflexión
 
 Utilicé la IA como apoyo para comprender los requisitos del proyecto,
@@ -31,3 +33,5 @@ importante comprobar y adaptar los ejemplos al código real del proyecto
 antes de utilizarlos.
 
 En la etapa final, ChatGPT también generó pruebas adicionales y ayudó a actualizar la documentación. Ejecuté las pruebas y comprobé los resultados. Los mocks permiten comprobar comportamientos y parámetros sin conectarse a PostgreSQL, por lo que los resultados no sustituyen una prueba de integración real.
+
+También realicé pruebas manuales contra la API desplegada en Railway y compartí sus resultados para revisar la documentación.

@@ -151,6 +151,29 @@ npm run docs:generate
 
 > URL pública desplegada: _https://miniblog-api-production-4e3f9dc2.up.railway.app_
 
+## Verificación manual en producción
+
+Pruebas realizadas el 3 de diciembre de 2026 desde Swagger UI en Railway, utilizando registros temporales y la base de datos de producción.
+
+| Operación | Resultado observado |
+|---|---|
+| Crear author | 201 |
+| Listar authors y consultar por ID | 200 |
+| Actualizar author | 200 |
+| Eliminar author temporal | 204 |
+| Crear post | 201 |
+| Listar posts y consultar por ID | 200 |
+| Actualizar post | 200 |
+| Listar posts por author | 200 |
+| Crear comentario | 201 |
+| Listar comentarios | 200 |
+| Eliminar post temporal | 204 |
+| Eliminar author inexistente | 404 |
+
+Estas pruebas complementan los tests automatizados con mocks. No constituyen una suite automatizada de integración ni verifican todos los casos de error.
+
+[Swagger UI en producción](https://miniblog-api-production-4e3f9dc2.up.railway.app/api-docs).
+
 ## Documentación adicional
 
 - [`documentacion/LOG.md`](documentacion/LOG.md): bitácora de desarrollo.

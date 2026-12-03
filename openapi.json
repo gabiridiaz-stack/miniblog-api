@@ -213,7 +213,7 @@
           "content": {
             "application/json": {
               "schema": {
-                "$ref": "#/components/schemas/PostInput"
+                "$ref": "#/components/schemas/PostCreateInput"
               }
             }
           }
@@ -324,7 +324,7 @@
           "content": {
             "application/json": {
               "schema": {
-                "$ref": "#/components/schemas/PostInput"
+                "$ref": "#/components/schemas/PostUpdateInput"
               }
             }
           }
@@ -466,6 +466,9 @@
           "application/json": {
             "schema": {
               "$ref": "#/components/schemas/Error"
+            },
+            "example": {
+              "error": "Datos inválidos"
             }
           }
         }
@@ -476,6 +479,9 @@
           "application/json": {
             "schema": {
               "$ref": "#/components/schemas/Error"
+            },
+            "example": {
+              "error": "Recurso no encontrado"
             }
           }
         }
@@ -486,6 +492,9 @@
           "application/json": {
             "schema": {
               "$ref": "#/components/schemas/Error"
+            },
+            "example": {
+              "error": "Error interno del servidor"
             }
           }
         }
@@ -496,8 +505,7 @@
         "type": "object",
         "properties": {
           "error": {
-            "type": "string",
-            "example": "Author no encontrado"
+            "type": "string"
           }
         }
       },
@@ -597,32 +605,6 @@
           }
         ]
       },
-      "PostInput": {
-        "type": "object",
-        "required": [
-          "title",
-          "content"
-        ],
-        "description": "author_id es obligatorio al crear (POST) y opcional al actualizar (PUT).",
-        "properties": {
-          "title": {
-            "type": "string",
-            "example": "Mi primer post"
-          },
-          "content": {
-            "type": "string",
-            "example": "Contenido del post"
-          },
-          "author_id": {
-            "type": "integer",
-            "example": 1
-          },
-          "published": {
-            "type": "boolean",
-            "default": false
-          }
-        }
-      },
       "Comment": {
         "type": "object",
         "properties": {
@@ -658,6 +640,58 @@
           "author_id": {
             "type": "integer",
             "example": 2
+          }
+        }
+      },
+      "PostCreateInput": {
+        "type": "object",
+        "required": [
+          "title",
+          "content",
+          "author_id"
+        ],
+        "description": "Datos para crear un post.",
+        "properties": {
+          "title": {
+            "type": "string",
+            "example": "Mi primer post"
+          },
+          "content": {
+            "type": "string",
+            "example": "Contenido del post"
+          },
+          "author_id": {
+            "type": "integer",
+            "example": 1
+          },
+          "published": {
+            "type": "boolean",
+            "default": false
+          }
+        }
+      },
+      "PostUpdateInput": {
+        "type": "object",
+        "required": [
+          "title",
+          "content"
+        ],
+        "description": "Datos para actualizar un post; author_id y published son opcionales.",
+        "properties": {
+          "title": {
+            "type": "string",
+            "example": "Mi primer post"
+          },
+          "content": {
+            "type": "string",
+            "example": "Contenido del post"
+          },
+          "author_id": {
+            "type": "integer",
+            "example": 1
+          },
+          "published": {
+            "type": "boolean"
           }
         }
       }
